@@ -40,4 +40,10 @@ Diese Datei gehört nicht in einen Pull Request.
 (hier eintragen)
 
 ## Nächstes Paket
+**1b. Auto-Save stört weniger (von Dennis am 27.12.2026 freigegeben, vor Paket 2)**
+- Schritt 1: Erst speichern, wenn seit rund 20 s keine Maus- oder Tastatureingabe kam (Dauer einstellbar). Ohne Pause nach einer Höchstwartezeit trotzdem speichern, damit die Sicherung nicht ausbleibt.
+- Schritt 2, nur falls der Mac-Test (Punkt 5) lange Speicherzeiten zeigt: Szene im Speicher kopieren bzw. serialisieren, dann im Hintergrund auf die Festplatte schreiben. Braucht etwa die Szenengrösse nochmals als freien RAM; reicht er nicht, gilt Schritt 1. `BinFilter::SaveFileV2` und `toFile` schreiben heute direkt in eine `QFile`.
+- Nicht machen: die laufende Szene ohne Kopie im Hintergrund speichern. Die Daten sind nicht gesperrt, eine Änderung während des Schreibens kann die Datei beschädigen oder zum Absturz führen.
+
+## Danach
 2\. qAnimation, Teil A: Spline-Interpolation der Viewports (Catmull-Rom), Rotation per Slerp, Zoom/FOV. Danach Easing und gleichmässige Geschwindigkeit. Pakete 3, 4, 4b und 5 folgen.
