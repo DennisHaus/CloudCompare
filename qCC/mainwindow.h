@@ -37,6 +37,7 @@ class QToolBar;
 class QToolButton;
 
 class cc3DMouseManager;
+class ccAutoSave;
 class ccCameraParamEditDlg;
 class ccClippingBoxTool;
 class ccComparisonDlg;
@@ -104,6 +105,11 @@ class MainWindow : public QMainWindow
 
 	//! Deletes current main window instance
 	static void DestroyInstance();
+
+	//! Starts the auto-save mechanism (if enabled)
+	/** To be called once the main window is ready, as a dialog may be displayed.
+	 **/
+	void startAutoSave();
 
 	//! Returns active GL sub-window (if any)
 	ccGLWindowInterface* getActiveGLWindow() override;
@@ -617,6 +623,9 @@ class MainWindow : public QMainWindow
 
 	//! Recent files menu
 	ccRecentFiles* m_recentFiles;
+
+	//! Auto-save manager
+	ccAutoSave* m_autoSave;
 
 	//! 3D mouse
 	cc3DMouseManager* m_3DMouseManager;

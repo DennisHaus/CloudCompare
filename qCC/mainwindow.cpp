@@ -24,6 +24,7 @@
 #include "ccApplication.h"
 #include "ccApplyTransformationDlg.h"
 #include "ccAskThreeDoubleValuesDlg.h"
+#include "ccAutoSave.h"
 #include "ccBoundingBoxEditorDlg.h"
 #include "ccCamSensorProjectionDlg.h"
 #include "ccClippingBoxTool.h"
@@ -196,6 +197,8 @@ MainWindow::MainWindow()
     , m_ccRoot(nullptr)
     , m_uiFrozen(false)
     , m_recentFiles(new ccRecentFiles(this))
+    , m_autoSave(new ccAutoSave(this, [this]()
+                                { return m_uiFrozen; }))
     , m_3DMouseManager(nullptr)
     , m_viewModePopupButton(nullptr)
     , m_pivotVisibilityPopupButton(nullptr)
@@ -512,7 +515,10 @@ void MainWindow::connectActions()
 	connect(m_ui->actionOpen, &QAction::triggered, this, &MainWindow::doActionLoadFile);
 	connect(m_ui->actionSave, &QAction::triggered, this, &MainWindow::doActionSaveFile);
 	connect(m_ui->actionSaveProject, &QAction::triggered, this, &MainWindow::doActionSaveProject);
+	connect(m_ui->actionAutoSaveSettings, &QAction::triggered, m_autoSave, &ccAutoSave::showSettingsDialog);
 	connect(m_ui->actionGlobalShiftSettings, &QAction::triggered, this, &MainWindow::doActionGlobalShiftSeetings);
+	m_autoSave->ignoreAction(m_ui->actionSaveProject);
+	m_autoSave->ignoreAction(m_ui->actionAutoSaveSettings);
 	connect(m_ui->actionPrimitiveFactory, &QAction::triggered, this, &MainWindow::doShowPrimitiveFactory);
 	connect(m_ui->actionCloseAll, &QAction::triggered, this, &MainWindow::closeAll);
 	connect(m_ui->actionQuit, &QAction::triggered, this, &QWidget::close);
@@ -6971,6 +6977,11 @@ void MainWindow::closeEvent(QCloseEvent* event)
 		}
 	}
 
+	if (event->isAccepted())
+	{
+		m_autoSave->endSession();
+	}
+
 	if (s_autoSaveGuiElementPos)
 	{
 		saveGUIElementsPos();
@@ -11222,6 +11233,7 @@ void MainWindow::addToDB(const QStringList&   filenames,
 			addToDB(newGroup, true, true, false);
 
 			m_recentFiles->addFilePath(filename);
+			m_autoSave->setLastFolder(QFileInfo(filename).absolutePath());
 		}
 
 		if (result == CC_FERR_CANCELED_BY_USER)
@@ -11663,6 +11675,7 @@ void MainWindow::doActionSaveFile()
 
 	// we update current file path
 	currentPath = QFileInfo(selectedFilename).absolutePath();
+	m_autoSave->setLastFolder(currentPath);
 	settings.setValue(ccPS::CurrentPath(), currentPath);
 	settings.endGroup();
 }
@@ -11744,6 +11757,8 @@ void MainWindow::doActionSaveProject()
 
 	if (result == CC_FERR_NO_ERROR)
 	{
+		m_autoSave->projectSaved();
+
 		// only for BIN files: display the compatible CC version
 		short fileVersion = BinFilter::GetLastSavedFileVersion();
 		if (0 != fileVersion)
@@ -11757,6 +11772,7 @@ void MainWindow::doActionSaveProject()
 	QFileInfo fi(selectedFilename);
 	s_previousProjectName = fi.fileName();
 	currentPath           = fi.absolutePath();
+	m_autoSave->setLastFolder(currentPath);
 	settings.setValue(ccPS::CurrentPath(), currentPath);
 	settings.endGroup();
 }
@@ -12529,6 +12545,11 @@ void MainWindow::putObjectBackIntoDBTree(ccHObject* obj, const ccHObjectContext&
 	m_ccRoot->addElement(obj, false);
 }
 
+void MainWindow::startAutoSave()
+{
+	m_autoSave->start();
+}
+
 void MainWindow::doActionGlobalShiftSeetings()
 {
 	QDialog                      dialog(this);
@@ -12968,6 +12989,7 @@ void MainWindow::populateActionList()
 	m_actions.push_back(m_ui->actionRGBToGreyScale);
 	m_actions.push_back(m_ui->actionTracePolyline);
 	m_actions.push_back(m_ui->actionEnableQtWarnings);
+	m_actions.push_back(m_ui->actionAutoSaveSettings);
 	m_actions.push_back(m_ui->actionGlobalShiftSettings);
 	m_actions.push_back(m_ui->actionEnableCameraLink);
 	m_actions.push_back(m_ui->actionShowWaveDialog);

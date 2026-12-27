@@ -39,6 +39,12 @@ New features:
 		
 	- New tool: Edit > Scalar fields > Scalar Field Manager
 
+	- New option: File > Auto-save settings
+		- to regularly save the whole project to a BIN file (disabled by default)
+		- only one auto-save file is kept, and it is replaced only once the new one is complete
+		- the interval, the output folder and the maximum scene size can be set
+		- CC will propose to open the auto-save file after a crash
+
 	- New option to discard the confirmation popup dialog when exiting CloudCompare
 		- one can choose to discard it the first time it appears
 		- it can then be restored via the 'Display > Display settings' menu entry

@@ -303,6 +303,9 @@ int main(int argc, char** argv)
 		// (a FileOpen event, e.g. double-clicked in the macOS Finder)
 		app.setMainWindowReady();
 
+		// start the auto-save mechanism (if enabled)
+		mainWindow->startAutoSave();
+
 		// change the default path to the application one (do this AFTER processing the command line)
 		QDir workingDir = QCoreApplication::applicationDirPath();
 

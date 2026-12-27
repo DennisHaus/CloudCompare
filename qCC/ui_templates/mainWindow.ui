@@ -49,6 +49,7 @@
     <addaction name="actionOpen"/>
     <addaction name="actionSave"/>
     <addaction name="actionSaveProject"/>
+    <addaction name="actionAutoSaveSettings"/>
     <addaction name="actionGlobalShiftSettings"/>
     <addaction name="actionShortcutSettings"/>
     <addaction name="separator"/>
@@ -2958,6 +2959,17 @@ QTreeView::branch:open:has-children:has-siblings  {
    </property>
    <property name="text">
     <string>Enable Qt warnings in Console</string>
+   </property>
+  </action>
+  <action name="actionAutoSaveSettings">
+   <property name="text">
+    <string>Auto-save settings</string>
+   </property>
+   <property name="toolTip">
+    <string>Set the auto-save parameters</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
    </property>
   </action>
   <action name="actionGlobalShiftSettings">
