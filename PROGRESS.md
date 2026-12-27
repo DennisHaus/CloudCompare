@@ -21,7 +21,7 @@ Diese Datei gehört nicht in einen Pull Request.
 
 **Nicht getestet:** macOS, Windows, sehr grosse Szenen, Netzlaufwerke, laufende Berechnung beim Ablauf des Intervalls, manuelles Save project mit eingeschaltetem Auto-Save.
 
-**CI:** Build (Lauf 52107514558) und macOS package (Lauf 52107563170) gestartet, um 13:30 noch nicht fertig. Im nächsten Lauf zuerst prüfen.
+**CI:** Windows-Build in Ordnung. Linux-Build um 13:40 noch am Laufen. macOS-Build und macOS package brachen ab, bevor sie begannen: GitHub hatte keinen freien macOS-Rechner (kein Fehler im Code). macOS package (Lauf 52107563170) um 13:41 neu gestartet. Im nächsten Lauf zuerst prüfen.
 
 ## Offene Punkte
 - Die Oberfläche steht während des Speicherns still. Dauer bei grossen Wolken auf dem Mac messen, Obergrenze danach anpassen.
