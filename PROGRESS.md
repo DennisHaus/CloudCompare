@@ -17,9 +17,11 @@ Diese Datei gehört nicht in einen Pull Request.
 
 **Gebaut:** ja (Linux, Qt 6.4.2, ohne Plugins ausser QCORE_IO). clang-format 18 ohne Befund für die geänderten C++-Dateien.
 
-**Getestet unter Linux (xvfb):** Speichern nach Intervall, kein Speichern ohne Änderung, Speichern nach Änderung, Wiederherstellung nach `kill -9`, zweite Instanz, Ordnerwechsel, blockierte temporäre Datei und volle Festplatte (alte Sicherung blieb bei blockierter Datei unverändert), Obergrenze, normales Beenden, Standard aus.
+**Getestet unter Linux (xvfb):** Speichern nach Intervall, kein Speichern ohne Änderung, Speichern nach Änderung, Wiederherstellung nach `kill -9`, zweite Instanz, Ordnerwechsel, blockierte temporäre Datei und volle Festplatte (alte Sicherung blieb bei blockierter Datei unverändert), Obergrenze, normales Beenden, Standard aus, offenes Segmentierwerkzeug (gespeichert wird erst danach).
 
-**Nicht getestet:** macOS, Windows, sehr grosse Szenen, Netzlaufwerke, laufende Berechnung oder aktives Werkzeug beim Ablauf des Intervalls, manuelles Save project mit eingeschaltetem Auto-Save.
+**Nicht getestet:** macOS, Windows, sehr grosse Szenen, Netzlaufwerke, laufende Berechnung beim Ablauf des Intervalls, manuelles Save project mit eingeschaltetem Auto-Save.
+
+**CI:** Build (Lauf 52107514558) und macOS package (Lauf 52107563170) gestartet, um 13:30 noch nicht fertig. Im nächsten Lauf zuerst prüfen.
 
 ## Offene Punkte
 - Die Oberfläche steht während des Speicherns still. Dauer bei grossen Wolken auf dem Mac messen, Obergrenze danach anpassen.
